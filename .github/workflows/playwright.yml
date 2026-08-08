@@ -1,9 +1,14 @@
-name: Playwright Tests
+name: Playwright Tests on UAT
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      environment: 
+        description: 'Environment UAT to run tests against'
+        required: true
+        default: 'uat-env'
+        type: choice
+        options:
+          - uat-env
 jobs:
   test:
     timeout-minutes: 60
@@ -24,4 +29,4 @@ jobs:
       with:
         name: playwright-report
         path: playwright-report/
-        retention-days: 30
+        retention-days: 30        
